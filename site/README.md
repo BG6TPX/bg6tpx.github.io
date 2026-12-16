@@ -1,0 +1,27 @@
+# BG6TPX 博客维护
+
+## 首次发布
+
+1. 在仓库 **Settings → Pages** 中，将 **Build and deployment → Source** 设为 **GitHub Actions**。
+2. 将站点配置提交并推送到 `master`。如果先推送后开启 Pages，可在 **Actions → Publish blog to GitHub Pages** 里选择 **Run workflow**，使用 `master` 分支重新发布。
+3. 等 `deploy` 成功后，打开部署页面给出的网址。仓库名为 `bg6tpx.github.io` 时，博客地址为 <https://bg6tpx.github.io/>；其他仓库名需在网址后加上仓库名和斜杠。自动发布使用 GitHub 提供的临时权限，无需添加密钥。
+
+## 写文章
+
+- 直接编辑现有 Markdown。新增文章示例：`2.Homelib搭建/2.8电源选择.md`，新栏目示例：`5.嵌入式开发/5.1串口调试.md`。
+- 网站读取根目录下 `数字.栏目名` 文件夹内的 `数字.数字标题.md`，按编号排序。编号全站唯一，修改标题不会改变文章链接。
+- 所有符合规则的非空文章都会公开，包括提纲。空白文件和没有 `.md` 后缀的文件不展示。草稿请放到不符合编号规则的目录中（公开仓库中的文件在 GitHub 上仍然可见）。
+- 个人简介取自 `1.介绍篇/关于我.md`。发布内容仅包含生成的 HTML 和站点样式、图标、插图；正文图片请使用公开的 HTTPS 地址。
+- 以后推送到 `master` 后自动重新构建并发布，不要提交 `dist` 或 `node_modules`。
+
+## 本地预览
+
+安装 Node.js 24，在仓库根目录的 PowerShell 中运行：
+
+```powershell
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+Start-Process .\dist\index.html
+```
+
+修改内容后重新运行构建命令并刷新页面即可。

@@ -1,0 +1,60 @@
+:root {
+  --ink: #172f2e;
+  --green: #067260;
+  --muted: #536a67;
+  --rule: #d9e4df;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  color: var(--ink);
+  background: #fafbf8;
+  font: 16px/1.75 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100vh }
+nav, main, footer { width: min(960px, 90%); margin-inline: auto }
+main { flex: 1; padding-bottom: 70px }
+a { color: inherit; text-decoration: none }
+a:hover, [aria-current] { color: var(--green) }
+header { border-bottom: 1px solid var(--rule) }
+nav, .brand, footer, .hero { display: flex; align-items: center }
+nav { height: 76px; gap: 32px; font-size: 15px; font-weight: 550 }
+.brand { margin-right: auto; gap: 10px; font: bold 22px var(--mono); letter-spacing: .04em }
+footer, .hero { justify-content: space-between }
+footer { border-top: 1px solid var(--rule); padding: 24px 0; color: var(--muted); font: 13px var(--mono) }
+.hero { padding: 38px 0 40px; gap: 1rem }
+.hero img { width: 38%; height: auto }
+.label, .number { color: var(--green); font: bold 14px var(--mono) }
+.label { letter-spacing: .1em }
+.hero .label::before { content: ''; display: inline-block; height: 3px; width: 26px; background: #e59928; vertical-align: middle; margin-right: 12px }
+h1 { line-height: 1.35 }
+.hero h1 { margin: 14px 0; font-size: clamp(32px, 5vw, 56px); letter-spacing: .025em }
+h1 span { color: var(--green) }
+.hero p { color: var(--muted); margin: 0; font-size: 17px }
+.archive + .archive { margin-top: 48px }
+.archive h2 { font-size: 23px; margin: 0; padding-bottom: 10px; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid var(--ink) }
+small { font-weight: 400; font-size: 13px; color: var(--muted) }
+.row { display: grid; grid-template-columns: 60px 1fr auto; padding: 20px 8px; align-items: center; gap: 8px; font-size: 18px; border-bottom: 1px solid var(--rule) }
+.row:hover { background: #eef5ef }
+.row small { margin-left: 12px; padding: 2px 7px; background: #eaf0ec; border-radius: 4px; white-space: nowrap }
+.row span:last-child { font: 22px var(--mono); color: var(--green) }
+article { max-width: 740px; margin: 58px auto 0; font-size: 17px; line-height: 1.95; overflow-wrap: anywhere }
+article .label { margin-top: 36px }
+article h1 { margin: 12px 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); font-size: clamp(28px, 4vw, 38px) }
+article :is(h2,h3,h4) { margin: 1.6em 0 .4em; line-height: 1.5 }
+article h4 { color: var(--green); font-size: 1.15em }
+article p { margin: .8em 0 }
+article a { color: var(--green); text-decoration: underline; text-underline-offset: 4px }
+article :is(ul,ol) { padding-left: 1.6em }
+article img { max-width: 100% }
+article pre, article table { display: block; overflow-x: auto; padding: 1em; background: #eaf0ec }
+.next { display: block; margin-top: 42px; padding-top: 20px; border-top: 1px solid var(--rule) }
+@media (max-width: 660px) {
+  nav { height: 64px; gap: 14px; font-size: 13px }
+  .brand { gap: 6px; font-size: 17px }
+  .brand img { width: 26px; height: 26px }
+  .hero { padding-block: 42px }
+  .hero p { font-size: 15px }
+  .hero img { display: none }
+  .row { font-size: 16px; grid-template-columns: 32px 1fr auto; padding: 17px 0 }
+  article { margin-top: 32px; font-size: 16px }
+}
+@media (max-width: 360px) { nav { gap: 10px } .brand img { display: none } }

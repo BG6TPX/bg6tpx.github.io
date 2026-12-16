@@ -1,0 +1,13 @@
+{
+  "name": "bg6tpx-blog",
+  "private": true,
+  "scripts": {
+    "build": "node site/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "marked": "18.4.2"
+  }
+}
