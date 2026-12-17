@@ -15,6 +15,14 @@
 - 个人简介取自 `1.介绍篇/关于我.md`。发布内容仅包含生成的 HTML 和站点样式、图标、插图；正文图片请使用公开的 HTTPS 地址。
 - 以后推送到 `master` 后自动重新构建并发布，不要提交 `dist` 或 `node_modules`。
 
+## 英文版
+
+中文首页为 `/`，英文首页为 `/en/`。导航栏中的 English / 中文链接指向当前页的另一种语言版本，不依赖浏览器翻译。
+
+1. 中文文章按原规则编写。英文译文放在 `site/en/编号.md`，例如 `site/en/2.1.md`，正文不需要重复写文章标题。
+2. 在 `site/notes.json` 同一编号下添加 `en` 对象，填写 `title`、`category` 和可选的 `summary`。英文标题与非空译文都存在时才发布英文文章，否则只列在中文站。中英文共用文章编号和提纲分类。
+3. 英文个人简介放在 `site/en/about.md`，导航和首页文字在 `site/build.mjs` 的 `languages` 中。英文译文独立维护，修改中文内容后请同步更新译文。
+
 ## 本地预览
 
 安装 Node.js 24，在仓库根目录的 PowerShell 中运行：
@@ -23,6 +31,7 @@
 npm.cmd ci --ignore-scripts
 npm.cmd run build
 Start-Process .\dist\index.html
+Start-Process .\dist\en\index.html
 ```
 
 修改内容后重新运行构建命令并刷新页面即可。
